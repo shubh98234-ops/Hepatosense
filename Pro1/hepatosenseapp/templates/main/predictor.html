@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Predictor | HepatoSense{% endblock %}
+
+{% block content %}
+
+<section class="container mt-5">
+  <div class="text-center mb-5">
+    <h1 class="fw-bold">🧠 HepatoSense Predictor</h1>
+    <p class="text-muted">
+      AI-powered liver disease prediction using clinical parameters
+    </p>
+  </div>
+
+  <div class="card shadow-lg p-4">
+    
+    <h3>🔬 About Predictor</h3>
+    <p>
+      The HepatoSense Predictor evaluates liver fibrosis risk using medical scoring systems
+      like <strong>FIB-4</strong> and <strong>APRI</strong>. It helps in early detection and
+      clinical decision-making.
+    </p>
+
+    <hr>
+
+    <h4>⚡ Features</h4>
+    <ul>
+      <li>✔ Real-time risk prediction</li>
+      <li>✔ Based on medical formulas</li>
+      <li>✔ Instant stage classification</li>
+      <li>✔ Personalized advice</li>
+    </ul>
+
+    <hr>
+
+    <h4>🚀 Get Started</h4>
+    <p>Click below to start screening and generate prediction:</p>
+
+    <div class="text-center mt-4">
+      <a href="https://studio.edgeimpulse.com/public/931584/live" target="_blank" class="btn btn-success btn-lg">
+          Start Prediction
+        </button>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

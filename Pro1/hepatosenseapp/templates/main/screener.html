@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Screening | HepatoSense{% endblock %}
+
+{% block content %}
+  <section class="screener">
+    <h1>Liver Health Screener</h1>
+    <p>Enter your details below to estimate liver fibrosis using FIB-4 and APRI.</p>
+
+    <form method="POST" class="screener-form">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn-primary">Analyze</button>
+    </form>
+
+    {% if result %}
+      <div class="result-box {{ result.color }}">
+        <h3>Results</h3>
+        <p><b>FIB-4:</b> {{ result.fib4 }}</p>
+        <p><b>APRI:</b> {{ result.apri }}</p>
+        <p><b>Stage:</b> {{ result.stage }}</p>
+        <p><b>Advice:</b> {{ result.advice }}</p>
+        
+        {% if result.risk_factors %}
+          <h4>Additional Risk Notes:</h4>
+          <ul>
+            {% for note in result.risk_factors %}
+              <li>{{ note }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+    {% endif %}
+  </section>
+{% endblock %}

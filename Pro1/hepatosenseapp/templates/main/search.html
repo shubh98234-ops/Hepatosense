@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Search | HepatoSense{% endblock %}
+
+{% block content %}
+  <div class="card p-4 shadow-sm">
+    <h2>Search</h2>
+    {% if query %}
+      <p>You searched for: <strong>{{ query }}</strong></p>
+
+      {% if results %}
+        <ul class="list-group">
+          {% for item in results %}
+            <li class="list-group-item">{{ item }}</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-muted">No results found for "{{ query }}".</p>
+      {% endif %}
+    {% else %}
+      <p class="text-muted">Type something in the search box above.</p>
+    {% endif %}
+  </div>
+{% endblock %}
